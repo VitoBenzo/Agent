@@ -1,0 +1,164 @@
+{
+  "name": "local-ollama-coder",
+  "displayName": "Local Ollama Coder",
+  "description": "Copilot-like chat for local Ollama models with project context and code editing.",
+  "version": "0.0.1",
+  "publisher": "vito-local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:localAgent.chatView",
+    "onCommand:localAgent.askAboutFile",
+    "onCommand:localAgent.explainSelection",
+    "onCommand:localAgent.refactorCode",
+    "onCommand:localAgent.generateCode",
+    "onCommand:localAgent.askAIAtRange",
+    "onCommand:localAgent.explainAtRange",
+    "onCommand:localAgent.refactorAtRange",
+    "onCommand:localAgent.explainWithAI",
+    "onCommand:localAgent.fixWithAI",
+    "onCommand:localAgent.refactorWithAI"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "localAgent",
+          "title": "Local Agent",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "localAgent": [
+        {
+          "id": "localAgent.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "localAgent.askAboutFile",
+        "title": "Ask AI about this file"
+      },
+      {
+        "command": "localAgent.explainSelection",
+        "title": "Explain selection"
+      },
+      {
+        "command": "localAgent.refactorCode",
+        "title": "Refactor this code"
+      },
+      {
+        "command": "localAgent.generateCode",
+        "title": "Generate code"
+      },
+      {
+        "command": "localAgent.askAIAtRange",
+        "title": "Ask AI"
+      },
+      {
+        "command": "localAgent.explainAtRange",
+        "title": "Explain"
+      },
+      {
+        "command": "localAgent.refactorAtRange",
+        "title": "Refactor"
+      },
+      {
+        "command": "localAgent.explainWithAI",
+        "title": "Explain with AI"
+      },
+      {
+        "command": "localAgent.fixWithAI",
+        "title": "Fix with AI"
+      },
+      {
+        "command": "localAgent.refactorWithAI",
+        "title": "Refactor with AI"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "localAgent.explainWithAI",
+          "when": "editorTextFocus",
+          "group": "navigation@100"
+        },
+        {
+          "command": "localAgent.fixWithAI",
+          "when": "editorTextFocus",
+          "group": "navigation@101"
+        },
+        {
+          "command": "localAgent.refactorWithAI",
+          "when": "editorTextFocus",
+          "group": "navigation@102"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Local Ollama Coder",
+      "properties": {
+        "localAgent.ollamaBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Base URL for Ollama API."
+        },
+        "localAgent.defaultModel": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Default Ollama model name."
+        },
+        "localAgent.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Sampling temperature for generation."
+        },
+        "localAgent.maxContextTokens": {
+          "type": "number",
+          "default": 12000,
+          "minimum": 10000,
+          "maximum": 20000,
+          "description": "Hard token budget for context window (10k-20k tokens)."
+        },
+        "localAgent.embeddingModel": {
+          "type": "string",
+          "default": "nomic-embed-text",
+          "description": "Embedding model used for semantic search with Ollama /api/embeddings."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "lint": "eslint src --ext ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "esbuild": "^0.23.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.5.2"
+  },
+  "dependencies": {
+    "highlight.js": "^11.10.0",
+    "marked": "^13.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
